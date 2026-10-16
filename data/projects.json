@@ -1,8 +1,8 @@
 {
   "meta": {
     "owner": "J. PABLO RETANA L.",
-    "role": "Analista / Desarrollador de Sistemas",
-    "lastUpdate": "2026-07-01",
+    "role": "Líder de Operaciones y Tecnología — Retail",
+    "lastUpdate": "2026-10-16",
     "location": "Cd. Guzmán, Jal."
   },
   "projects": [
@@ -11,19 +11,19 @@
       "slug": "factura-v2",
       "title": "Sistema de Facturación CFDI v2",
       "subtitle": "Full-Stack · Flask + PostgreSQL",
-      "status": "dev",
-      "statusLabel": "En Desarrollo",
+      "status": "active",
+      "statusLabel": "Producción",
       "progress": 85,
-      "eta": "2 semanas",
+      "eta": "En vivo",
       "priority": "baja",
       "type": "Aplicación web",
-      "role": "Ayuda en implementación",
+      "role": "Soporte de operación (hospedaje, red y restablecimiento del servicio)",
       "team": "2 personas",
       "client": "Personal de facturación/administración",
       "startDate": "2026-03-18",
       "estimatedEnd": "2026-04-30",
-      "desc": "Facturación CFDI automatizada para 19 sucursales de Grupo Canave vía Facturama API. En producción en DigitalOcean con Nginx + Gunicorn, acceso por Tailscale.",
-      "current": "Estabilización en producción: manejo de sesiones PostgreSQL, validación de límite SAT 72h y portal de auto-factura liberado.",
+      "desc": "Facturación CFDI automatizada para las 17 farmacias de Grupo Canave vía Facturama API. En producción en DigitalOcean con Nginx + Gunicorn; administración por red privada y auto-factura para clientes.",
+      "current": "En producción: emisión batch de CFDI (Corte Z, lote y tickets) con validación del límite SAT de 72 h y portal de auto-factura para clientes. Sin cambios de código desde marzo de 2026; la operación se sostiene con soporte de hospedaje, red y restablecimiento del servicio.",
       "missing": "Cobertura de pruebas automatizadas, capacitación a usuarios finales y features adicionales por confirmar.",
       "stack": {
         "frontend": [
@@ -36,8 +36,7 @@
           "Python 3.12",
           "Gunicorn",
           "Flask-SQLAlchemy",
-          "Flask-Login",
-          "Alembic"
+          "Flask-Login"
         ],
         "database": [
           "PostgreSQL",
@@ -83,8 +82,7 @@
         },
         {
           "label": "Pruebas automatizadas y cobertura",
-          "done": false,
-          "wip": true
+          "done": false
         },
         {
           "label": "Capacitación a usuarios finales",
@@ -100,7 +98,7 @@
       "status": "dev",
       "statusLabel": "En Desarrollo",
       "progress": 75,
-      "eta": "2.5 meses",
+      "eta": "Por definir",
       "priority": "alta",
       "type": "Aplicación web",
       "role": "Desarrollador full stack",
@@ -108,8 +106,8 @@
       "client": "Dirección, compras, supervisión y administración",
       "startDate": "2026-04-06",
       "estimatedEnd": "2026-06-30",
-      "desc": "Asistente de Business Intelligence con lenguaje natural para Grupo Canave. 42 plantillas SQL certificadas sobre datos de ventas e inventario, sin riesgo de modificación.",
-      "current": "42 plantillas SQL operando, suite de 102 tests pasando, dashboard de KPIs con alertas proactivas en uso activo.",
+      "desc": "Asistente de Business Intelligence con lenguaje natural para Grupo Canave. 66 plantillas SQL certificadas sobre datos de ventas e inventario, sin riesgo de modificación.",
+      "current": "66 plantillas SQL certificadas (resolución por palabras clave con respaldo semántico por embeddings locales), suite de 166 pruebas automatizadas y dashboard de KPIs con alertas proactivas. Sin LLM generativo: la dependencia de Ollama se retiró del código.",
       "missing": "Confirmar backlog de features pendientes y nuevas plantillas SQL según necesidades del negocio.",
       "stack": {
         "frontend": [
@@ -135,7 +133,6 @@
           "pyodbc",
           "sqlparse",
           "openpyxl",
-          "Ollama",
           "pytest"
         ]
       },
@@ -151,7 +148,7 @@
           "done": true
         },
         {
-          "label": "42 plantillas SQL certificadas",
+          "label": "66 plantillas SQL certificadas",
           "done": true
         },
         {
@@ -159,13 +156,16 @@
           "done": true
         },
         {
-          "label": "Suite de 102 pruebas automatizadas",
+          "label": "Suite de 166 pruebas automatizadas",
           "done": true
         },
         {
-          "label": "Integración con Ollama (LLM local)",
-          "done": false,
-          "wip": true
+          "label": "Clasificación semántica de intenciones con embeddings locales (sentence-transformers)",
+          "done": true
+        },
+        {
+          "label": "Interfaz v2: sidebar con asistente guiado, panel de detalles y chips contextuales",
+          "done": true
         },
         {
           "label": "Backlog de features adicionales",
@@ -187,7 +187,7 @@
       "role": "Desarrollador full stack",
       "team": "1 persona",
       "client": "Encargado y personal de almacén central",
-      "startDate": "2026-03-15",
+      "startDate": "2026-03-05",
       "estimatedEnd": "2026-05-04",
       "desc": "App web para conteo físico de inventario por filas de almacén (F1–F8). Opera en modo local sin red o en modo compartido con sincronización en tiempo real entre operadores.",
       "current": "Sistema funcional en ambos modos con exportación a Excel, auto-guardado y seguimiento por operador.",
@@ -414,19 +414,15 @@
       "startDate": "2026-04-15",
       "estimatedEnd": "2026-07-31",
       "desc": "Bot de copy-trading para Polymarket con dashboard terminal TUI, servidor WebSocket, integración blockchain vía Web3 y alertas en tiempo real por Telegram.",
-      "current": "Arquitectura definida e implementada: core trading, caché Redis, API WebSocket y notificaciones Telegram.",
+      "current": "Implementado: escáner y scoring de wallets sobre las APIs públicas de Polymarket, caché Redis, dashboard en terminal (Rich) y alertas por Telegram, en modo paper trading. Pendiente: ejecución de órdenes y servidor WebSocket.",
       "missing": "Avance real pendiente de revisión — completar backlog y validar en operación real.",
       "stack": {
         "frontend": [
-          "Textual (TUI)",
-          "Rich"
+          "Rich (dashboard en terminal)"
         ],
         "backend": [
-          "Python",
-          "FastAPI",
-          "Uvicorn",
-          "aiohttp",
-          "websockets"
+          "Python (asyncio)",
+          "httpx"
         ],
         "database": [
           "Redis"
@@ -435,19 +431,14 @@
           "python-dotenv"
         ],
         "otros": [
-          "py-clob-client",
-          "web3",
-          "eth-account",
           "python-telegram-bot",
-          "pydantic",
-          "loguru",
-          "pytest"
+          "loguru"
         ]
       },
       "images": [],
       "milestones": [
         {
-          "label": "Integración con CLOB de Polymarket",
+          "label": "Lectura de mercados, order book y wallets vía APIs públicas de Polymarket (CLOB, Gamma, Data)",
           "done": true
         },
         {
@@ -455,7 +446,11 @@
           "done": true
         },
         {
-          "label": "Dashboard TUI con Textual",
+          "label": "Escáner y scoring de wallets con filtros para copy-trading",
+          "done": true
+        },
+        {
+          "label": "Dashboard en terminal con Rich",
           "done": true
         },
         {
@@ -464,8 +459,11 @@
         },
         {
           "label": "Servidor WebSocket para integración externa",
-          "done": false,
-          "wip": true
+          "done": false
+        },
+        {
+          "label": "Ejecución de órdenes con firma de wallet (hoy solo paper trading)",
+          "done": false
         },
         {
           "label": "Testing y estabilización en producción real",
@@ -489,8 +487,8 @@
       "client": "Personal de almacén",
       "startDate": "2026-02-01",
       "estimatedEnd": null,
-      "desc": "Buscador web estático para localizar productos en almacén por código de barras, código o nombre. Funciona desde móvil con escáner, desplegado en GitHub Pages.",
-      "current": "En producción en GitHub Pages. Búsqueda por código, nombre y posición con modo escáner activo.",
+      "desc": "Localizador visual de productos en almacén: al escanear con pistola o cámara del celular muestra el croquis con la fila, la rejilla anaquel × charola y la existencia en vivo. En GitHub Pages.",
+      "current": "En producción desde el 27-ago-2026 la v2 visual: escáner + cámara del celular, croquis del almacén con ruta a la fila, rejilla anaquel × charola con la celda resaltada y existencia de bodega en vivo. La v1 de texto queda como respaldo.",
       "missing": "Mejoras de UX o funcionalidades adicionales por definir.",
       "stack": {
         "frontend": [
@@ -504,7 +502,11 @@
         "infra": [
           "GitHub Pages"
         ],
-        "otros": []
+        "otros": [
+          "SheetJS",
+          "ZXing",
+          "BarcodeDetector API"
+        ]
       },
       "images": [
         {
@@ -530,7 +532,19 @@
           "done": true
         },
         {
-          "label": "Mejoras de UX adicionales (REVISAR)",
+          "label": "v2 visual: croquis del almacén y rejilla anaquel × charola",
+          "done": true
+        },
+        {
+          "label": "Lectura con cámara del celular (lector nativo + respaldo ZXing, iPhone y Android)",
+          "done": true
+        },
+        {
+          "label": "Existencia de bodega en vivo con refresco programado",
+          "done": true
+        },
+        {
+          "label": "Mejoras de UX adicionales",
           "done": false
         }
       ]
@@ -621,8 +635,8 @@
       "client": "Personal de IT y soporte",
       "startDate": null,
       "estimatedEnd": null,
-      "desc": "Asistente experto de NovaCaja con RAG local distribuido como .exe standalone. Consultas en lenguaje natural sobre el sistema NovaCaja sin internet ni APIs externas.",
-      "current": "v1.0 compilada con base de conocimiento completa (1.3 MB Markdown + 1.5 MB índice semántico), lista para distribución.",
+      "desc": "Asistente experto de NovaCaja distribuido como .exe standalone: búsqueda léxica por palabras clave sobre la documentación del sistema, sin modelos de IA, sin internet ni APIs externas.",
+      "current": "v1.0 compilada con base de conocimiento completa (1.3 MB Markdown + índice JSON de 266 artículos, 1.5 MB) y motor de búsqueda por palabras clave con puntaje ponderado, lista para distribución.",
       "missing": "Actualizar base de conocimiento si NovaCaja modifica su documentación.",
       "stack": {
         "frontend": [
@@ -634,7 +648,7 @@
         ],
         "database": [
           "Markdown (1.3 MB)",
-          "JSON semántico (1.5 MB)"
+          "Índice JSON de artículos (1.5 MB)"
         ],
         "infra": [
           "PyInstaller"
@@ -653,11 +667,11 @@
           "done": true
         },
         {
-          "label": "Índice semántico JSON para búsqueda RAG",
+          "label": "Índice JSON estructurado de 266 artículos por sección",
           "done": true
         },
         {
-          "label": "Motor RAG + interfaz Flask local",
+          "label": "Motor de búsqueda léxica por palabras clave + interfaz Flask local",
           "done": true
         },
         {
@@ -747,9 +761,9 @@
       "role": "Desarrollador",
       "team": "1 persona",
       "client": "Uso en servidor",
-      "startDate": "2026-04-13",
+      "startDate": "2026-03-02",
       "estimatedEnd": null,
-      "desc": "Web scraper que extrae y estructura la documentación técnica del portal NovaCaja para RAG. Genera Markdown, índice JSON semántico y chunks JSONL para embeddings.",
+      "desc": "Web scraper que extrae y estructura la documentación técnica del portal NovaCaja para RAG. Genera Markdown, índice JSON estructurado y chunks JSONL para embeddings.",
       "current": "Extracción completa finalizada en múltiples versiones. Scraper PLM complementario incluido.",
       "missing": "Re-ejecutar si NovaCaja actualiza su documentación.",
       "stack": {
@@ -781,7 +795,7 @@
           "done": true
         },
         {
-          "label": "Índice JSON semántico para RAG",
+          "label": "Índice JSON estructurado (secciones y artículos)",
           "done": true
         },
         {
@@ -868,7 +882,7 @@
       "startDate": "2024-10-17",
       "estimatedEnd": null,
       "desc": "Primera versión del sistema de facturación CFDI para Grupo Canave. Reemplazada por factura-v2 en marzo 2026. Mantenida como referencia histórica del proceso de migración.",
-      "current": "Proyecto pausado — reemplazado por factura-v2 con arquitectura más robusta (PostgreSQL, Alembic, seguridad reforzada).",
+      "current": "Proyecto pausado — reemplazado por factura-v2 con arquitectura más robusta (PostgreSQL, CSRF, credenciales cifradas y seguridad reforzada).",
       "missing": "No aplica — reemplazado activamente por factura-v2.",
       "stack": {
         "frontend": [
@@ -1167,7 +1181,7 @@
       "startDate": "2026-05-06",
       "estimatedEnd": null,
       "desc": "Diagnóstico y rescate de un sistema de cierres diarios de inventario que llevaba ~4 meses fallando silenciosamente. Limpieza de 26,896 filas corruptas en transacciones con backup, backfill de ~1.7M filas y automatización a 9:30 AM diaria.",
-      "current": "Sistema operando normalmente con tarea programada autónoma. 19/19 tiendas activas al día.",
+      "current": "Sistema operando normalmente con tarea programada autónoma; cierres al día en todas las tiendas activas.",
       "missing": "Confirmar primera ejecución automática (7/may). Eliminar tablas de backup tras 30-60 días de operación estable.",
       "stack": {
         "frontend": [],
@@ -1244,7 +1258,7 @@
       "estimatedEnd": null,
       "desc": "Sugerencia diaria de compra y rebalanceo por SKU × sucursal con política base-stock (newsvendor) y demanda intermitente; integrada con XMatch para cerrar el lazo compra → recepción → conciliación.",
       "current": "En producción, alimentando compras a diario. Empuja las listas de compra a XMatch, concilia las recepciones contra el CEDIS (vista de Diferencias short/cancelled) y muestra el Rendimiento a Proveedores en el dashboard.",
-      "missing": "Reconciliar el repo con producción (mucho desplegado sin commitear), cablear el lead time real medido de vuelta al modelo y completar la Fase 2 de la vista de Diferencias.",
+      "missing": "Cablear el lead time real medido de vuelta al modelo, completar la Fase 2 de la vista de Diferencias y la adopción con el área de compras.",
       "stack": {
         "frontend": [
           "Streamlit",
@@ -1301,9 +1315,16 @@
           "done": true
         },
         {
-          "label": "Reconciliar el repo con producción y cablear el lead time real medido de vuelta al modelo",
-          "done": false,
-          "wip": true
+          "label": "Política S13: cobertura y topes por plazo de crédito, colchón del CEDIS y semáforo de proveedores",
+          "done": true
+        },
+        {
+          "label": "Reconciliar el repo con producción (motor al día con la rama principal)",
+          "done": true
+        },
+        {
+          "label": "Cablear el lead time real medido de vuelta al modelo",
+          "done": false
         },
         {
           "label": "Fase 2 de la vista de Diferencias y adopción con el área de compras",
@@ -1333,7 +1354,7 @@
       "client": "Cadena regional de farmacias en México (todas las áreas: operación, compras, administración, dirección)",
       "startDate": "2026-06-12",
       "desc": "Portal/hub interno que centraliza los sistemas y reportes de la operación con buscador, temas, perfil y widgets en vivo (ventas, avisos, consolidación). HTML/CSS/JS vanilla, sin backend.",
-      "current": "En producción y en uso diario como página de inicio del ecosistema; los widgets en vivo (pulso de ventas y estado de consolidación) se alimentan de daemons que refrescan JSON del mismo origen.",
+      "current": "En producción y en uso diario como página de inicio del ecosistema, con puerta de entrada única por HTTPS que dirige según la red y, desde el 14-oct-2026, una versión para Dirección (catálogo recortado y widget de ventas). Los widgets en vivo se alimentan de daemons que refrescan JSON del mismo origen.",
       "missing": "Falta cerrar la fase piloto formal, ampliar los avisos internos y evaluar SSO / control de accesos por rol; hoy la seguridad de red la da la VPN privada.",
       "stack": {
         "frontend": [
@@ -1351,7 +1372,9 @@
         ],
         "infra": [
           "systemd (servicio estático + daemons)",
-          "Tailscale (acceso solo por VPN privada)",
+          "Tailscale (VPN privada)",
+          "Caddy (HTTPS automático y ruteo por red de origen)",
+          "dnsmasq (DNS dividido)",
           "servidor de archivos estático"
         ],
         "otros": [
@@ -1384,6 +1407,14 @@
         },
         {
           "label": "Bloque colapsable 'Consolidación sucursales' leyendo el monitor DisCon (refresco 15s)",
+          "done": true
+        },
+        {
+          "label": "Puerta de entrada única con HTTPS y ruteo según la red (antesala para quien no está en la VPN)",
+          "done": true
+        },
+        {
+          "label": "Versión para Dirección generada desde el hub (catálogo recortado y widget de pulso) en producción",
           "done": true
         },
         {
@@ -1455,7 +1486,7 @@
           "done": true
         },
         {
-          "label": "Diagnostico por sucursal al clic (prueba TCP al nodo + ultimos errores + lectura en lenguaje llano)",
+          "label": "Diagnostico por sucursal al clic (ping ICMP al nodo + ultimos errores + lectura en lenguaje llano)",
           "done": true
         },
         {
@@ -1491,7 +1522,7 @@
       "eta": "En vivo",
       "priority": "alta",
       "type": "Herramienta interna / Backend + Web",
-      "role": "Desarrollador",
+      "role": "Desarrollador de la integración con ABACO (recepciones, conciliación y vista de Diferencias)",
       "team": "2 personas",
       "client": "Cadena regional de farmacias (compras y CEDIS)",
       "startDate": "2026-06-02",
@@ -1549,8 +1580,7 @@
         },
         {
           "label": "Vista de Diferencias (short/cancelled con motivos, deshacer, cancelar orden)",
-          "done": true,
-          "wip": true
+          "done": true
         },
         {
           "label": "Reconciliar repo con producción, Fase 2 de Diferencias y autenticación propia",
@@ -1564,6 +1594,531 @@
         {
           "src": "images/xmatch-1.jpg",
           "caption": "XMatch — Órdenes, recepciones y conciliación"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "mesa-ayuda-sucursales",
+      "title": "Panel de Pendientes Sucursales — Mesa de Ayuda Interna",
+      "subtitle": "Aplicación web interna · FastAPI + SQLite",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 90,
+      "eta": "En vivo",
+      "priority": "alta",
+      "type": "Aplicación web interna / Mesa de ayuda (ticketing)",
+      "role": "Diseño, desarrollo y operación (full stack)",
+      "team": "1 persona",
+      "client": "Sucursales y áreas de oficina de Farmacias San Camilo",
+      "startDate": "2026-09-29",
+      "estimatedEnd": null,
+      "desc": "Mesa de ayuda web: las sucursales levantan reportes desde el celular por QR y 10 responsables los atienden en un panel con semáforo de cierre, pases con aceptación, fotos y avisos.",
+      "current": "En producción desde el 29-sep-2026 y en uso real desde el 2-oct-2026: 10 responsables atienden 10 temas con avisos por correo y Teams, evidencia fotográfica y vista de indicadores para Dirección.",
+      "missing": "Falta versionarlo en control de código, agregar el aviso de reportes duplicados al levantar y llevar las fotos también a las tarjetas de Teams.",
+      "stack": {
+        "frontend": [
+          "HTML",
+          "CSS",
+          "JavaScript vanilla",
+          "Web App Manifest"
+        ],
+        "backend": [
+          "Python 3.11",
+          "FastAPI",
+          "Uvicorn",
+          "Pillow"
+        ],
+        "database": [
+          "SQLite (modo WAL)"
+        ],
+        "infra": [
+          "Servidor Linux en la nube",
+          "systemd",
+          "Caddy (proxy inverso HTTPS)",
+          "cron"
+        ],
+        "otros": [
+          "Microsoft Graph (correo)",
+          "Microsoft Teams Workflows (Adaptive Cards)",
+          "Playwright (pruebas E2E y videos)",
+          "ffmpeg"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/mesa-ayuda-sucursales-1.jpg",
+          "caption": "Formulario para levantar un reporte desde el celular (vista de la sucursal)"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Análisis de opciones y maqueta clicable aprobada (formulario de 3 pasos, carriles, detalle, Actividad, Dirección)",
+          "done": true
+        },
+        {
+          "label": "v1 FastAPI + SQLite en producción con HTTPS, QR por sucursal y respaldo diario (29-sep-2026)",
+          "done": true
+        },
+        {
+          "label": "Acceso por persona con responsables por tema, submenús y tema claro/oscuro",
+          "done": true
+        },
+        {
+          "label": "Pase entre personas con aceptación y cadena de manos",
+          "done": true
+        },
+        {
+          "label": "Avisos por correo (Microsoft Graph) y Teams con @menciones + resumen diario",
+          "done": true
+        },
+        {
+          "label": "Evidencia fotográfica en las tres etapas y modo observador de solo lectura",
+          "done": true
+        },
+        {
+          "label": "Operación en uso real y ajustes según retroalimentación",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Versionar en control de código y aviso de reportes duplicados",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "cedimatch-surtido",
+      "title": "CediMatch — Tablero de surtido del centro de distribución (pedido contra enviado, desempeño por surtidor)",
+      "subtitle": "Herramienta interna / Tablero web · FastAPI + React + SQL Server",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 85,
+      "eta": "En vivo",
+      "priority": "media",
+      "type": "Herramienta interna / Tablero operativo y analítico",
+      "role": "Diseño, desarrollo y operación (full stack)",
+      "team": "1 persona",
+      "client": "Centro de distribución (CEDIS) y Dirección",
+      "startDate": "2026-07-09",
+      "estimatedEnd": null,
+      "desc": "Tablero que cruza lo que el motor de abasto pidió enviar a cada sucursal contra lo que salió del CEDIS y atribuye cada pieza faltante a Compras, al orden de armado o al almacén.",
+      "current": "En producción en un servidor Linux por red privada, con matching periódico, vista en vivo del armado por fila física y reporte mensual de fill rate, integrado al hub y a la sala de sucursales.",
+      "missing": "Falta definir el cálculo por producto y llevar el lente 'Lo disponible' a la vista en vivo, cachear su endpoint, construir Alertas/Reportes/Configuración y versionarlo en control de código.",
+      "stack": {
+        "frontend": [
+          "React 18 (UMD, sin build)",
+          "JavaScript",
+          "SVG a medida (Sankey sin librería)",
+          "CSS (tema claro/oscuro, responsivo)"
+        ],
+        "backend": [
+          "Python 3",
+          "FastAPI",
+          "Uvicorn",
+          "pandas"
+        ],
+        "database": [
+          "SQL Server (POS, solo lectura)",
+          "SQL Server (BD de integración: fotos y veredictos)"
+        ],
+        "infra": [
+          "Tailscale",
+          "systemd (servidor Linux: servicio + timer)",
+          "ODBC Driver for SQL Server"
+        ],
+        "otros": [
+          "pyodbc",
+          "openpyxl",
+          "Pillow",
+          "python-dotenv",
+          "Playwright"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/cedimatch-surtido-1.jpg",
+          "caption": "Resumen de pedido contra enviado y flujo del hueco (nombres y cifras de ejemplo)"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Foto inmutable por corrida del motor de abasto + motor de matching con as-of y partición del hueco (faltó CEDIS / desplazado / evitable)",
+          "done": true
+        },
+        {
+          "label": "Tablero multivista porteado del diseño aprobado + vista Tiempo real del armado por fila física y ubicación",
+          "done": true
+        },
+        {
+          "label": "Despliegue en servidor Linux aislado (solo lectura, tope de memoria) con matching periódico por timer",
+          "done": true
+        },
+        {
+          "label": "Hojas de pedido integradas (motor del consolidador de escritorio portado, Excel validado como idéntico)",
+          "done": true
+        },
+        {
+          "label": "Reglas de calidad de dato: surtido multidía, reparto FIFO, rescate por la regla del hueco y correcciones por folio",
+          "done": true
+        },
+        {
+          "label": "Lente 'Lo pedido / Lo disponible', Colaboradores como medición de proceso y reporte mensual de fill rate",
+          "done": true
+        },
+        {
+          "label": "Tiempo real: cálculo por producto, lente 'Lo disponible' y caché del endpoint en vivo (diagnosticado, pendiente de decisión)",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Secciones Alertas / Reportes / Configuración y control de versiones",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "mapa-cedis",
+      "title": "Mapa CEDIS — Mapa de existencias sobre el plano del almacén",
+      "subtitle": "Herramienta interna · FastAPI + SQL Server (solo lectura)",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 90,
+      "eta": "En vivo",
+      "priority": "media",
+      "type": "Herramienta interna / Visualización operativa de almacén",
+      "role": "Diseño, desarrollo y operación (backend propio; front generado con IA bajo su dirección)",
+      "team": "1 persona",
+      "client": "Centro de distribución (CEDIS) y Compras",
+      "startDate": "2026-09-03",
+      "estimatedEnd": null,
+      "desc": "Mapa web de solo lectura que pinta la existencia del CEDIS sobre el plano real del almacén (fila, anaquel, charola, posición), con lentes de cobertura y hoja de conteo imprimible.",
+      "current": "Opera en producción dentro de la red privada, se refresca cada 5 minutos y está alineado por construcción con la corrida diaria del motor de compra, validado campo a campo con 0 diferencias.",
+      "missing": "Falta versionarlo en control de código, hacer la ronda de uso con el personal del almacén y que Dirección elija la vista principal entre el plano 2D y la Sala de control.",
+      "stack": {
+        "frontend": [
+          "HTML",
+          "CSS (incluye impresión)",
+          "JavaScript (módulos ES)",
+          "Claude Design (front generado con IA)"
+        ],
+        "backend": [
+          "Python 3",
+          "FastAPI",
+          "Uvicorn",
+          "pandas"
+        ],
+        "database": [
+          "SQL Server (POS, solo lectura)",
+          "Parquet (corrida del motor de compra)",
+          "Excel maestro de posiciones"
+        ],
+        "infra": [
+          "Servidor Linux (systemd)",
+          "Tailscale (red privada)",
+          "ODBC Driver for SQL Server"
+        ],
+        "otros": [
+          "pyodbc",
+          "pyarrow",
+          "openpyxl",
+          "python-dotenv",
+          "Playwright (pruebas de humo)",
+          "Pillow"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/mapa-cedis-1.jpg",
+          "caption": "Existencia sobre el plano del almacén por fila y anaquel (cifras de ejemplo)"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Análisis del tablero existente y unificación de una sola fuente maestra de posiciones",
+          "done": true
+        },
+        {
+          "label": "Front diseñado con Claude Design en 6 rondas sobre la geometría real del plano (fila → anaquel → charola → posición)",
+          "done": true
+        },
+        {
+          "label": "Backend FastAPI de solo lectura con contrato JSON, caché y despliegue en servidor Linux por red privada",
+          "done": true
+        },
+        {
+          "label": "Hoja de conteo imprimible para inventario físico en papel siguiendo el recorrido real",
+          "done": true
+        },
+        {
+          "label": "Integración con el motor de compra: colchón por SKU, semáforo derivado y validador con 0 diferencias",
+          "done": true
+        },
+        {
+          "label": "Modo sin conexión que nunca muestra datos simulados + quinta banda de exceso configurable",
+          "done": true
+        },
+        {
+          "label": "Versionar en control de código y ronda de uso con el personal del almacén",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Definir con Dirección la vista principal (plano 2D vs Sala de control)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "salas-de-control",
+      "title": "Salas de control — CEDIS (vista isométrica) y Sucursales (ciclo armado → entrega)",
+      "subtitle": "Tablero operativo · FastAPI + Leaflet + SQL Server (solo lectura)",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 85,
+      "eta": "En vivo",
+      "priority": "media",
+      "type": "Herramienta interna / Tablero operativo",
+      "role": "Diseño, desarrollo y operación",
+      "team": "1 persona",
+      "client": "Dirección, CEDIS y supervisión de sucursales",
+      "startDate": "2026-09-07",
+      "estimatedEnd": null,
+      "desc": "Dos tableros de solo lectura: el CEDIS en plano isométrico con historia y compra propuesta por SKU, y las sucursales en un mapa con inventario, quiebres y el ciclo armado → entrega.",
+      "current": "Ambas salas corren en producción sobre el mismo servicio del Mapa CEDIS, con tarjeta en el hub interno y validadas contra el motor de inventario ABACO y el conciliador de surtidos.",
+      "missing": "Falta versionar el código, definir con Dirección la vista principal y el nombre definitivo, y adaptar la intro y las vistas de la Sala del CEDIS a celular.",
+      "stack": {
+        "frontend": [
+          "HTML",
+          "CSS",
+          "JavaScript vanilla",
+          "SVG (plano isométrico calculado)",
+          "Leaflet 1.9.4"
+        ],
+        "backend": [
+          "Python 3",
+          "FastAPI",
+          "Uvicorn",
+          "pandas"
+        ],
+        "database": [
+          "SQL Server (POS, solo lectura)",
+          "Parquet (corrida diaria de ABACO)",
+          "SQL Server (base de integración, solo lectura)"
+        ],
+        "infra": [
+          "Servidor Linux con systemd",
+          "Tailscale (red privada)",
+          "ODBC Driver for SQL Server",
+          "Compresión gzip"
+        ],
+        "otros": [
+          "Claude Design (diseño de la Sala del CEDIS)",
+          "Playwright (pruebas de humo)",
+          "pyodbc",
+          "pyarrow",
+          "Mosaicos Esri / OpenStreetMap"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/salas-de-control-1.jpg",
+          "caption": "Sala de control del CEDIS: plano isométrico con cobertura por posición (cifras de ejemplo)"
+        },
+        {
+          "src": "images/salas-de-control-2.jpg",
+          "caption": "Sala de Sucursales: mapa regional con quiebre por sucursal (nombres y cifras de ejemplo)"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Sala del CEDIS desde el diseño de Claude Design, con toda la data simulada sustituida por datos reales",
+          "done": true
+        },
+        {
+          "label": "Validación cruzada contra ABACO (0 diferencias) y despliegue en el servidor con tarjeta en el hub",
+          "done": true
+        },
+        {
+          "label": "Sala de Sucursales: mapa regional, anaquel virtual por segmento, días de inventario y frescura de la consolidación",
+          "done": true
+        },
+        {
+          "label": "Monitor del ciclo armado → entrega con detector backtesteado sobre 84 días",
+          "done": true
+        },
+        {
+          "label": "Integración con CediMatch (cumplimiento y hueco por responsable) y Sala de Sucursales en producción",
+          "done": true
+        },
+        {
+          "label": "Versionar el código y definir con Dirección la vista principal y el nombre definitivo",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Adaptar la intro y las vistas de la Sala del CEDIS a celular",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "migracion-correo-m365",
+      "title": "Migración del correo corporativo a Microsoft 365",
+      "subtitle": "Migración de infraestructura · Exchange Online + PowerShell",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 90,
+      "eta": "En vivo",
+      "priority": "media",
+      "type": "Infraestructura / Migración de correo corporativo",
+      "role": "Responsable de la ejecución",
+      "team": "2 personas (guía y apoyo DNS del Director)",
+      "client": "Toda la organización",
+      "startDate": "2026-09-11",
+      "estimatedEnd": null,
+      "desc": "Migración del correo corporativo de un hosting IMAP a Microsoft 365: 15 buzones (~43 GB) por lotes, corte de MX sin caída, SPF/DKIM/DMARC endurecidos y auditoría de licencias.",
+      "current": "Ajuste de licencias por fecha de renovación: la suscripción de almacenamiento ya quedó programada de 8 a 1 licencia y siguen la de analítica, la base y la de colaboración.",
+      "missing": "Aplicar las reducciones de licencias restantes en sus renovaciones (nov-2026, dic-2026 y mar-2027), convirtiendo antes a compartidos dos buzones sin uso.",
+      "stack": {
+        "frontend": [],
+        "backend": [
+          "PowerShell (ExchangeOnlineManagement)",
+          "Python 3"
+        ],
+        "database": [],
+        "infra": [
+          "Microsoft 365 (Exchange Online)",
+          "Cloudflare DNS",
+          "Microsoft Graph"
+        ],
+        "otros": [
+          "SPF / DKIM / DMARC",
+          "Migración IMAP por lotes",
+          "Outlook clásico (COM)",
+          "Thunderbird",
+          "SharePoint Online PowerShell"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/migracion-correo-m365-1.jpg",
+          "caption": "Esquema de las fases y resultados de la migración"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Inventario y preparación: alias, reenvíos, emisores del dominio y licencias",
+          "done": true
+        },
+        {
+          "label": "Migración IMAP de 15 buzones (~43 GB, 99.9 % de completitud)",
+          "done": true
+        },
+        {
+          "label": "Corte de MX sin ventana de indisponibilidad (18-sep-2026)",
+          "done": true
+        },
+        {
+          "label": "SPF estricto + DMARC en cuarentena, verificado con reportes: 0 legítimos retenidos",
+          "done": true
+        },
+        {
+          "label": "Ajuste de licencias por fecha de renovación (1 de 4 suscripciones programada)",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Reducción final de asientos de colaboración (mar-2027)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "analisis-direccion",
+      "title": "Análisis comercial y reportes ejecutivos para la Dirección",
+      "subtitle": "Analítica de negocio · Python + SQL Server + Playwright",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 75,
+      "eta": "En vivo",
+      "priority": "alta",
+      "type": "Analítica de negocio / Reportes ejecutivos",
+      "role": "Analista (datos, método y reportes)",
+      "team": "1 persona",
+      "client": "Dirección y Compras de Farmacias San Camilo",
+      "startDate": "2026-08-18",
+      "estimatedEnd": null,
+      "desc": "Rentabilidad por sucursal, venta negada por causa, promociones 3x2 y por volumen y reprecio de margen, entregados como reportes ejecutivos HTML autocontenidos y verificados.",
+      "current": "Ciclo mensual de venta negada en marcha y análisis de rentabilidad, promociones y reprecio entregados a la Dirección y a Compras, que evalúan sus decisiones.",
+      "missing": "Corrida mensual del estado de resultados al cierre contable, formato directivo breve en todos los análisis y una prueba controlada para medir las promociones permanentes.",
+      "stack": {
+        "frontend": [
+          "HTML/CSS autocontenido",
+          "JavaScript vanilla",
+          "SVG inline (gráficas)"
+        ],
+        "backend": [
+          "Python 3.11",
+          "pandas",
+          "numpy"
+        ],
+        "database": [
+          "SQL Server (POS, solo lectura)",
+          "SQL Server (BD de integración, lectura)",
+          "Parquet / pickle (caché local)"
+        ],
+        "infra": [
+          "Tailscale",
+          "ODBC Driver for SQL Server"
+        ],
+        "otros": [
+          "pyodbc",
+          "openpyxl",
+          "Playwright (Chromium)",
+          "Power BI"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/analisis-direccion-1.jpg",
+          "caption": "Reporte ejecutivo mensual de venta negada (nombres y cifras de ejemplo)"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Venta negada con causa por área responsable y cuadre exacto contra tres fuentes",
+          "done": true
+        },
+        {
+          "label": "Método de promociones por volumen: detección por precio y veredicto por mezcla con punto de equilibrio",
+          "done": true
+        },
+        {
+          "label": "Reportes HTML autocontenidos con verificación automática (build + Playwright)",
+          "done": true
+        },
+        {
+          "label": "Rentabilidad por sucursal: estado de resultados en tres niveles con gastos reales y cuadres con semáforo",
+          "done": true
+        },
+        {
+          "label": "Reprecio de margen comprimido y evaluación de 3x2 con sugerencias de temporada",
+          "done": true
+        },
+        {
+          "label": "Ciclo mensual de venta negada en formato directivo de dos páginas",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Corrida mensual de rentabilidad al cierre contable",
+          "done": false
         }
       ]
     }
