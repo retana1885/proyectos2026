@@ -20,7 +20,7 @@ python -m http.server 8000
 
 ## Proyectos incluidos
 
-16 proyectos de desarrollo: aplicaciones web, herramientas de escritorio, bots, scrapers y dashboards construidos con Python, Flask, FastAPI, JavaScript y más.
+28 proyectos (a noviembre de 2026): aplicaciones web y PWA, herramientas de escritorio, integraciones, monitores, bots, scrapers, dashboards y reportes, construidos con Python, FastAPI, Flask, React, JavaScript, SQL Server y más.
 
 ## Seguridad y privacidad
 
