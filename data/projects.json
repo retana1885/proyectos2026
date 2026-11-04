@@ -2,7 +2,7 @@
   "meta": {
     "owner": "J. PABLO RETANA L.",
     "role": "Líder de Operaciones y Tecnología — Retail",
-    "lastUpdate": "2026-10-16",
+    "lastUpdate": "2026-11-04",
     "location": "Cd. Guzmán, Jal."
   },
   "projects": [
@@ -2118,6 +2118,96 @@
         },
         {
           "label": "Corrida mensual de rentabilidad al cierre contable",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "slug": "academia-san-camilo",
+      "title": "Academia San Camilo — Capacitación y certificación",
+      "subtitle": "Web App (PWA) · FastAPI + React",
+      "status": "active",
+      "statusLabel": "Producción",
+      "progress": 60,
+      "eta": "En vivo",
+      "priority": "alta",
+      "type": "Aplicación web (PWA) / Capacitación y gamificación",
+      "role": "Diseño, desarrollo y operación (full stack)",
+      "team": "1 persona",
+      "client": "Vendedoras, supervisoras y Dirección de Farmacias San Camilo",
+      "startDate": "2026-10-21",
+      "estimatedEnd": null,
+      "desc": "Capacitación diaria para vendedoras: Dosis de 2 minutos con racha, lecciones y examen por materia, niveles y ranking contra su propia sucursal, con tablero para Dirección y supervisión.",
+      "current": "En producción desde el 22-oct-2026 con 10 materias, 52 lecciones aprobadas, más de 500 preguntas de Producto y ruta de Inducción de 30 días.",
+      "missing": "Faltan los datos reales de venta en el ranking, la evaluación en piso con Guías, el bono mensual y publicar la materia de NovaCaja en el mostrador.",
+      "stack": {
+        "frontend": [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS 4",
+          "React Router",
+          "PWA (vite-plugin-pwa / Workbox)"
+        ],
+        "backend": [
+          "Python 3.11",
+          "FastAPI",
+          "Uvicorn",
+          "SQLAlchemy",
+          "Pydantic"
+        ],
+        "database": [
+          "SQLite (modo WAL)",
+          "SQL Server del POS (solo lectura)"
+        ],
+        "infra": [
+          "Servidor Linux en la nube",
+          "systemd (servicio + timers)",
+          "Caddy (proxy inverso HTTPS)"
+        ],
+        "otros": [
+          "pandas",
+          "openpyxl",
+          "pyodbc",
+          "pytest",
+          "Playwright (capturas y videos)"
+        ]
+      },
+      "images": [
+        {
+          "src": "images/academia-san-camilo-1.jpg",
+          "caption": "Inicio de una vendedora: racha de Dosis y la Dosis del día (demo; nombres de ejemplo)"
+        }
+      ],
+      "milestones": [
+        {
+          "label": "Diseño, identidad y banco de Producto (cruce marca → genérico)",
+          "done": true
+        },
+        {
+          "label": "App PWA con acceso código + PIN, Dosis diaria y racha",
+          "done": true
+        },
+        {
+          "label": "Lecciones, examen de certificación, vigencias y niveles",
+          "done": true
+        },
+        {
+          "label": "Producción con HTTPS, sincronización con el POS y respaldos (22-oct-2026)",
+          "done": true
+        },
+        {
+          "label": "Contenido aprobado por lotes, tablero de Dirección y \"Ver como\"",
+          "done": true
+        },
+        {
+          "label": "Datos reales de venta en el ranking e índice por sucursal",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Evaluación en piso, Guías y bono mensual",
           "done": false
         }
       ]
