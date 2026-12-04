@@ -963,7 +963,7 @@ window.__PORTFOLIO_DATA__ = {
   "meta": {
     "owner": "J. PABLO RETANA L.",
     "role": "Líder de Operaciones y Tecnología — Retail",
-    "lastUpdate": "2026-11-04",
+    "lastUpdate": "2026-12-04",
     "location": "Cd. Guzmán, Jal."
   },
   "projects": [
@@ -3169,6 +3169,88 @@ window.__PORTFOLIO_DATA__ = {
         },
         {
           "label": "Evaluación en piso, Guías y bono mensual",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "slug": "pedido-sugerido-bebidas",
+      "title": "Pedido sugerido de bebidas — Presupuesto y pedido por sucursal",
+      "subtitle": "Aplicación web interna · FastAPI + pandas",
+      "status": "dev",
+      "statusLabel": "En Desarrollo",
+      "progress": 80,
+      "eta": "Por definir",
+      "priority": "alta",
+      "type": "Aplicación web interna / Soporte a decisiones de compra",
+      "role": "Diseño, desarrollo y operación (full stack)",
+      "team": "1 persona",
+      "client": "Vendedoras, Supervisión y Dirección de Farmacias San Camilo",
+      "startDate": "2026-11-05",
+      "estimatedEnd": null,
+      "desc": "Le dice a cada sucursal cuántas cajas de bebidas pedir en la visita del proveedor, sin pasar del presupuesto de la semana, con ticket para el preventa y monitor de la cadena.",
+      "current": "Piloto en línea y en revisión de Dirección: pantalla de la vendedora, presupuesto semanal por sucursal, monitor de la cadena, manual y video de recorrido.",
+      "missing": "Falta el visto bueno de Dirección, instalarlo en las cajas de las 2 sucursales piloto con su prueba de impresión y extenderlo a las demás sucursales.",
+      "stack": {
+        "frontend": [
+          "HTML + CSS + JavaScript vanilla",
+          "Plantilla generada desde la maqueta aprobada",
+          "Ticket térmico de 58 mm (CSS @page)"
+        ],
+        "backend": [
+          "Python 3.11",
+          "FastAPI",
+          "Uvicorn",
+          "pandas",
+          "NumPy"
+        ],
+        "database": [
+          "SQL Server del POS (solo lectura)",
+          "SQLite (registro de pedidos)",
+          "CSV de configuración"
+        ],
+        "infra": [
+          "Servidor Linux en la nube",
+          "systemd (servicio + timer)",
+          "Caddy (proxy inverso HTTPS)"
+        ],
+        "otros": [
+          "pyodbc",
+          "Playwright (pruebas, capturas, PDF y video)",
+          "PyMuPDF",
+          "ffmpeg (video narrado)"
+        ]
+      },
+      "images": [],
+      "milestones": [
+        {
+          "label": "Análisis de agotados, maqueta aprobada y prueba de ticket en una caja real",
+          "done": true
+        },
+        {
+          "label": "Motor de cálculo y simulación contra 12 meses de historia",
+          "done": true
+        },
+        {
+          "label": "Presupuesto semanal por sucursal (banda mínimo–máximo) y llenado por etapas",
+          "done": true
+        },
+        {
+          "label": "Piloto en línea: entrada única por caja y monitor de la cadena (3-dic-2026)",
+          "done": true
+        },
+        {
+          "label": "Manual, video de recorrido y repositorio propio",
+          "done": true
+        },
+        {
+          "label": "Visto bueno de Dirección e instalación en las 2 sucursales piloto",
+          "done": false,
+          "wip": true
+        },
+        {
+          "label": "Extender a todas las sucursales y avisos automáticos",
           "done": false
         }
       ]
